@@ -3,22 +3,26 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Building2, Lock } from 'lucide-react'
 import { Section } from '@/design-system/Section'
 import { fadeUp, stagger } from '@/design-system/motion'
-import { companyProjects, type CompanyFilter } from '@/data/projects'
+import { companyProjects, featuredProjectIds, type CompanyFilter } from '@/data/projects'
 import { useI18n } from '@/i18n/I18nProvider'
 
 export function Projects() {
   const { t, locale } = useI18n()
-  const [filter, setFilter] = useState<CompanyFilter>('all')
+  const [filter, setFilter] = useState<CompanyFilter>('selected')
 
   const filters: { id: CompanyFilter; label: string }[] = [
+    { id: 'selected', label: t('projects.filterSelected') },
     { id: 'all', label: t('projects.filterAll') },
     { id: 'blue-sky', label: t('projects.filterBlueSky') },
+    { id: 'gamein', label: t('projects.companyGamein') },
     { id: 'sourcya', label: t('projects.filterSourcya') },
   ]
 
   const visible = useMemo(
     () =>
-      filter === 'all'
+      filter === 'selected'
+        ? featuredProjectIds.flatMap((id) => companyProjects.filter((project) => project.id === id))
+        : filter === 'all'
         ? companyProjects
         : companyProjects.filter((project) => project.company === filter),
     [filter],
@@ -39,6 +43,7 @@ export function Projects() {
             <button
               key={item.id}
               type="button"
+              aria-pressed={active}
               onClick={() => setFilter(item.id)}
               className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
                 active
@@ -60,11 +65,11 @@ export function Projects() {
         viewport={{ once: true, margin: '-60px' }}
         className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
       >
-        {visible.map((project, index) => (
+        {visible.map((project) => (
           <motion.li
             key={project.id}
             variants={fadeUp}
-            className={`h-full ${index === 0 && visible.length > 2 ? 'md:col-span-2 xl:col-span-1' : ''}`}
+            className="h-full"
           >
             <motion.article
               whileHover={{ y: -6 }}
@@ -74,9 +79,7 @@ export function Projects() {
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-mist-dim">
                   <Building2 size={12} aria-hidden />
-                  {project.company === 'blue-sky'
-                    ? t('projects.companyBlueSky')
-                    : t('projects.companySourcya')}
+                  {t(project.company === 'gamein' ? 'projects.companyGamein' : project.company === 'blue-sky' ? 'projects.companyBlueSky' : 'projects.companySourcya')}
                 </span>
                 {project.live ? (
                   <ArrowUpRight
@@ -92,11 +95,17 @@ export function Projects() {
               <h3 className="mt-5 font-display text-h3 text-mist transition-colors group-hover:text-champagne-bright">
                 {project.name[locale]}
               </h3>
-              <p className="mt-3 flex-1 text-body-sm text-mist-soft text-pretty">
+              <p className="mt-3 text-body-sm text-mist-soft text-pretty">
                 {project.description[locale]}
               </p>
 
-              <ul className="mt-5 flex flex-wrap gap-2">
+              {project.contribution && (
+                <div className="mt-4 border-s-2 border-sage/50 ps-3 text-body-sm text-mist">
+                  <p className="mb-1 font-semibold">{t('projects.contribution')}</p>
+                  <p>{project.contribution[locale]}</p>
+                </div>
+              )}
+              <ul className="mt-auto flex flex-wrap gap-2 pt-5">
                 {project.stack.map((tech) => (
                   <li key={tech} className="ds-stack-pill text-xs">
                     {tech}

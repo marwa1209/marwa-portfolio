@@ -17,7 +17,7 @@ const en: Dict = {
   'nav.langToEn': 'English',
 
   'hero.eyebrow': 'Frontend Engineer · Alexandria, Egypt',
-  'hero.headline': 'Interfaces with clarity, rhythm, and bilingual care.',
+  'hero.headline': 'Frontend engineering for complex workflows.',
   'hero.summary':
     'I ship production web UIs in TypeScript across Angular, React, and Next.js — with RTL-ready bilingual UX, reusable architecture, and careful Figma-to-code craft.',
   'hero.ctaProjects': 'View projects',
@@ -39,6 +39,11 @@ const en: Dict = {
   'work.title': 'Where the work happened.',
   'work.description': 'Product teams, real users, and frontends that had to hold up in production.',
 
+  'exp.gamein.role': 'Frontend Engineer',
+  'exp.gamein.type': 'Full-time',
+  'exp.gamein.period': 'Nov 2026 – Present',
+  'exp.gamein.h1': 'Built features for trial invitations, licensing, and document validation in the PMV suite.',
+
   'exp.sourcya.role': 'Frontend Engineer',
   'exp.sourcya.type': 'Part-time · Remote',
   'exp.sourcya.period': 'May 2024 – Present',
@@ -59,14 +64,17 @@ const en: Dict = {
   'exp.iti.h1': 'Caregiver platform built with Angular and .NET in a cross-functional team setting.',
 
   'projects.eyebrow': 'Projects',
-  'projects.title': 'Blue Sky & Sourcya delivery.',
+  'projects.title': 'Selected engineering work.',
   'projects.description':
-    'Production work across Angular dashboards and React/Next.js bilingual products — not side demos.',
+    'Fleet operations, financial reporting, licensing, and donation checkout.',
+  'projects.filterSelected': 'Selected work',
+  'projects.contribution': 'My contribution',
   'projects.filterAll': 'All',
   'projects.filterBlueSky': 'Blue Sky',
   'projects.filterSourcya': 'Sourcya',
   'projects.live': 'Live site',
   'projects.private': 'Private',
+  'projects.companyGamein': 'GameIN',
   'projects.companyBlueSky': 'Blue Sky',
   'projects.companySourcya': 'Sourcya',
 
@@ -125,6 +133,11 @@ const ar: Dict = {
   'work.title': 'أين حدث العمل.',
   'work.description': 'فرق منتجات ومستخدمون حقيقيون وواجهات كان يجب أن تصمد في الإنتاج.',
 
+  'exp.gamein.role': 'مهندسة واجهات أمامية',
+  'exp.gamein.type': 'دوام كامل',
+  'exp.gamein.period': 'نوفمبر 2026 – الآن',
+  'exp.gamein.h1': 'طوّرت مسارات دعوات التجربة والتراخيص والتحقق من ملفات الاختبارات في PMV.',
+
   'exp.sourcya.role': 'مهندسة واجهات أمامية',
   'exp.sourcya.type': 'دوام جزئي · عن بُعد',
   'exp.sourcya.period': 'مايو 2024 – الآن',
@@ -144,14 +157,17 @@ const ar: Dict = {
   'exp.iti.h1': 'منصة Caregiver بـ Angular و.NET ضمن فريق متعدد التخصصات.',
 
   'projects.eyebrow': 'المشاريع',
-  'projects.title': 'أعمال Blue Sky وSourcya.',
+  'projects.title': 'أعمال هندسية مختارة.',
   'projects.description':
     'عمل إنتاجي عبر لوحات Angular ومنتجات React/Next.js ثنائية اللغة — وليس مشاريع جانبية.',
+  'projects.filterSelected': 'أعمال مختارة',
+  'projects.contribution': 'مساهمتي',
   'projects.filterAll': 'الكل',
   'projects.filterBlueSky': 'Blue Sky',
   'projects.filterSourcya': 'Sourcya',
   'projects.live': 'الموقع',
   'projects.private': 'خاص',
+  'projects.companyGamein': 'GameIN',
   'projects.companyBlueSky': 'Blue Sky',
   'projects.companySourcya': 'Sourcya',
 

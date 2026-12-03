@@ -1,17 +1,65 @@
 export type Locale = 'en' | 'ar'
 export type Theme = 'dark' | 'light'
-export type CompanyFilter = 'all' | 'blue-sky' | 'sourcya'
+export type CompanyFilter = 'selected' | 'all' | 'blue-sky' | 'sourcya' | 'gamein'
 
 export type Project = {
   id: string
-  company: 'blue-sky' | 'sourcya'
+  company: Exclude<CompanyFilter, 'selected' | 'all'>
   name: Record<Locale, string>
   description: Record<Locale, string>
+  contribution?: Record<Locale, string>
   stack: string[]
   live?: string | null
 }
 
+export const featuredProjectIds = [
+  'tmt-cockpit', 'precision-platform', 'tmt-eye', 'pmv-superadmin', 'africa-relief', 'altatawwar',
+  'pmv-frontend', 'gamein-assistant',
+] as const
+
 export const companyProjects: Project[] = [
+  {
+    id: 'pmv-frontend',
+    company: 'gamein',
+    name: { en: 'PMV Frontend', ar: 'واجهة PMV' },
+    description: {
+      en: 'A bilingual content management system for interactive experiences and quizzes built with Next.js and Unity WebGL.',
+      ar: 'نظام ثنائي اللغة لإدارة التجارب التفاعلية والاختبارات باستخدام Next.js وUnity WebGL.',
+    },
+    contribution: {
+      en: 'Added PDF size and page-count validation to the AI quiz workflow, with Arabic and English feedback for unsupported uploads.',
+      ar: 'أضفت التحقق من حجم ملفات PDF وعدد صفحاتها في مسار إنشاء الاختبارات بالذكاء الاصطناعي، مع رسائل توضيحية بالعربية والإنجليزية.',
+    },
+    stack: ['Next.js', 'TypeScript', 'Unity WebGL'],
+  },
+  {
+    id: 'gamein-assistant',
+    company: 'gamein',
+    name: { en: 'GameIN Assistant', ar: 'مساعد GameIN' },
+    description: {
+      en: 'A bilingual meeting workspace for recording, transcription, agenda review, and reporting.',
+      ar: 'مساحة عمل ثنائية اللغة لتسجيل الاجتماعات وتفريغها ومراجعة جدول الأعمال وإعداد التقارير.',
+    },
+    contribution: {
+      en: 'Reworked workspace navigation and made agenda questions expandable and collapsed by default so users can scan the agenda.',
+      ar: 'حسّنت التنقل داخل مساحة العمل وجعلت أسئلة جدول الأعمال قابلة للتوسيع ومطوية افتراضياً لتسهيل استعراضها.',
+    },
+    stack: ['React', 'TypeScript', 'Vite'],
+  },
+  {
+    id: 'pmv-superadmin',
+    company: 'gamein',
+    name: { en: 'PMV Superadmin', ar: 'إدارة PMV' },
+    description: {
+      en: 'Administration portal for customer organizations, access, and licensing.',
+      ar: 'بوابة لإدارة المؤسسات وصلاحيات الوصول والتراخيص.',
+    },
+    contribution: {
+      en: 'Extended trial invitations to support multiple license plans and per-customer cancellation on shared links.',
+      ar: 'طوّرت دعوات التجربة لدعم خطط تراخيص متعددة وإلغاء التجربة لكل عميل عبر الروابط المشتركة.',
+    },
+    stack: ['Next.js', 'React', 'TypeScript', 'TanStack Query'],
+  },
   {
     id: 'africa-relief',
     company: 'blue-sky',
@@ -19,6 +67,10 @@ export const companyProjects: Project[] = [
     description: {
       en: 'Humanitarian donations platform with Stripe payment UI, SSR SEO, analytics, and responsive campaign flows.',
       ar: 'منصة تبرعات إنسانية بواجهة دفع Stripe، وتحسين محركات البحث عبر SSR، والتحليلات، وتدفقات حملات متجاوبة.',
+    },
+    contribution: {
+      en: 'Built the Angular donation experience for guest and signed-in donors, including Stripe checkout, recurring gifts, and payment status screens.',
+      ar: 'طوّرت تجربة التبرع باستخدام Angular للزوار والمستخدمين المسجّلين، بما يشمل الدفع عبر Stripe والتبرعات المتكررة وحالات الدفع.',
     },
     stack: ['Angular', 'SSR', 'Tailwind', 'Stripe', 'RxJS'],
     live: null,
@@ -31,7 +83,11 @@ export const companyProjects: Project[] = [
       en: 'Enterprise finance admin dashboard with multi-role access, charts, document viewing, and dense PrimeNG workflows.',
       ar: 'لوحة إدارة مالية للمؤسسات مع صلاحيات متعددة، ورسوم بيانية، وعرض مستندات، وواجهات PrimeNG غنية.',
     },
-    stack: ['Angular 20', 'PrimeNG', 'Tailwind v4', 'Chart.js', 'SSR'],
+    contribution: {
+      en: 'Built Angular financial dashboards and transaction views for three user roles. Upgraded the app to Angular 22 and added request lifecycle tests after fixing duplicate requests.',
+      ar: 'طوّرت لوحات وتقارير مالية لثلاثة أدوار، وحدّثت التطبيق إلى Angular 22 وأضفت اختبارات لدورة حياة الطلبات بعد إصلاح الطلبات المكررة.',
+    },
+    stack: ['Angular 22', 'PrimeNG', 'Tailwind v4', 'Chart.js', 'SSR'],
     live: null,
   },
   {
@@ -53,19 +109,27 @@ export const companyProjects: Project[] = [
       en: 'Operations cockpit with dense workflows, form-heavy screens, and Capacitor packaging for mobile shells.',
       ar: 'منصة تشغيل بواجهات كثيفة ونماذج متقدمة وتغليف Capacitor لتطبيقات الجوال.',
     },
+    contribution: {
+      en: 'Developed vehicle, tracking object, SIM, and notification workflows. Fixed a vehicle-editing crash and added regression tests for records with missing data.',
+      ar: 'طوّرت مسارات إدارة المركبات وأجهزة التتبع وشرائح الاتصال والإشعارات، وأصلحت تعطل تعديل المركبات وأضفت اختبارات للسجلات ذات البيانات الناقصة.',
+    },
     stack: ['React', 'Vite', 'MUI', 'Radix', 'Capacitor'],
-    live: 'https://staging.cockpit.tmtx.io/',
+    live: null,
   },
   {
     id: 'tmt-eye',
     company: 'sourcya',
     name: { en: 'TMT Eye', ar: 'TMT Eye' },
     description: {
-      en: 'Authenticated Next.js product surface with rich editing, notifications, and database-backed flows.',
-      ar: 'منتج Next.js بمصادقة وتحرير غني وإشعارات وتدفقات مرتبطة بقاعدة البيانات.',
+      en: 'Fleet monitoring dashboard for live maps, trip history, and vehicle telemetry.',
+      ar: 'لوحة لمراقبة الأسطول وعرض الخرائط المباشرة وسجل الرحلات وبيانات المركبات.',
     },
-    stack: ['Next.js', 'NextAuth', 'Prisma', 'Editor.js', 'Firebase'],
-    live: 'https://staging.eye.tmtx.io/',
+    contribution: {
+      en: 'Replaced a legacy fleet report with a signals-based workflow so users can select devices and telemetry signals. Updated sensor views for the new API response.',
+      ar: 'استبدلت تقرير الأسطول القديم بمسار يتيح اختيار الأجهزة وإشارات القياس، وحدّثت واجهات المستشعرات لتستخدم استجابة API الجديدة.',
+    },
+    stack: ['Next.js', 'React', 'TanStack Query', 'Google Maps'],
+    live: null,
   },
   {
     id: 'tmt-x',
@@ -163,8 +227,12 @@ export const companyProjects: Project[] = [
       en: 'Corporate content site with maps, analytics, content-driven pages, and bilingual UX.',
       ar: 'موقع محتوى شركات مع خرائط وتحليلات وصفحات مبنية على المحتوى وتجربة ثنائية اللغة.',
     },
+    contribution: {
+      en: 'Implemented the homepage sales inquiry flow, including service selection and submission.',
+      ar: 'نفّذت مسار طلب التواصل مع المبيعات في الصفحة الرئيسية، بما يشمل اختيار الخدمة وإرسال النموذج.',
+    },
     stack: ['Next.js', 'Contentlayer', 'i18next', 'Leaflet', 'Framer Motion'],
-    live: 'https://altatawwar.com',
+    live: 'https://www.altatawwar.com/en',
   },
   {
     id: 'nuvax',

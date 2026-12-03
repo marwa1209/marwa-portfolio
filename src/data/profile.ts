@@ -30,6 +30,13 @@ export const skillGroups = [
 
 export const experienceJobs = [
   {
+    company: 'GameIN',
+    roleKey: 'exp.gamein.role',
+    typeKey: 'exp.gamein.type',
+    periodKey: 'exp.gamein.period',
+    highlightKeys: ['exp.gamein.h1'],
+  },
+  {
     company: 'Sourcya',
     roleKey: 'exp.sourcya.role',
     typeKey: 'exp.sourcya.type',
